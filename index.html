@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercy Habesha Gold — Dubai Deira Gold Souq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0908;
+    --surface:#161210;
+    --surface-2:#1e1813;
+    --line:rgba(232,214,168,0.14);
+    --gold-deep:#a97c1f;
+    --gold:#d4af37;
+    --gold-light:#f1d68c;
+    --red:#8f2a2a;
+    --ivory:#f3ecd9;
+    --muted:#a89b83;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  ::selection{background:var(--gold-deep);color:#0b0908;}
+
+  a{color:inherit;}
+  button{font-family:inherit;}
+
+  /* ---------- TICKER ---------- */
+  .ticker-wrap{
+    background:linear-gradient(90deg,#000,#141008 40%,#000);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:7px 0;
+  }
+  .ticker{
+    display:inline-flex;
+    gap:36px;
+    animation:scroll 22s linear infinite;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.02em;
+    padding-left:100%;
+  }
+  .ticker span.lbl{color:var(--muted);margin-right:6px;}
+  .ticker span.val{color:var(--gold-light);font-weight:700;}
+  @keyframes scroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-100%);}
+  }
+
+  /* ---------- HEADER / HERO ---------- */
+  header.hero{
+    position:relative;
+    padding:56px 6vw 60px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .tibeb{
+    position:absolute; left:0; right:0; bottom:0; height:14px;
+    background-image: repeating-linear-gradient(45deg, var(--gold-deep) 0 7px, transparent 7px 14px);
+    opacity:.35;
+  }
+  .brand-row{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:24px; flex-wrap:wrap;
+  }
+  .brand h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(34px,6vw,64px);
+    line-height:1.02;
+    margin:0 0 10px;
+    background:linear-gradient(100deg,var(--gold-light),var(--gold) 45%,var(--gold-deep) 80%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .brand .amharic{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    color:var(--muted);
+    font-size:16px;
+    margin:0 0 18px;
+  }
+  .brand p.tag{
+    max-width:520px;
+    color:var(--muted);
+    font-size:15.5px;
+    line-height:1.6;
+    margin:0 0 22px;
+  }
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{
+    border-radius:999px;
+    padding:12px 22px;
+    font-size:14px;
+    font-weight:600;
+    border:1px solid transparent;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    text-decoration:none;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-gold{background:linear-gradient(100deg,var(--gold-light),var(--gold-deep));color:#1a1206;}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ivory);}
+  .btn-ghost:hover{border-color:var(--gold);}
+
+  .contact-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    min-width:250px;
+    font-size:13.5px;
+    color:var(--muted);
+    line-height:1.9;
+  }
+  .contact-card b{color:var(--ivory);display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;color:var(--gold-light);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:44px 6vw;}
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    margin-bottom:20px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(22px,3vw,30px);
+    margin:4px 0 0;
+    color:var(--ivory);
+  }
+
+  /* categories rail */
+  .rail{
+    display:flex; gap:14px; overflow-x:auto; padding-bottom:6px;
+    scrollbar-width:thin;
+  }
+  .cat-card{
+    flex:0 0 200px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    cursor:pointer;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .cat-card:hover{border-color:var(--gold-deep); transform:translateY(-2px);}
+  .cat-card.active{border-color:var(--gold); background:var(--surface-2);}
+  .cat-card .icon{width:34px;height:34px;margin-bottom:10px;}
+  .cat-card .name{font-weight:600;font-size:14.5px;margin-bottom:2px;}
+  .cat-card .count{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+
+  /* toolbar */
+  .toolbar{
+    display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:18px;
+  }
+  .search{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:10px 16px;
+    color:var(--ivory);
+    font-size:13.5px;
+    flex:1;
+    min-width:180px;
+  }
+  .search:focus{outline:none;border-color:var(--gold);}
+  .admin-toggle{
+    background:transparent;
+    border:1px dashed var(--line);
+    color:var(--muted);
+    border-radius:999px;
+    padding:9px 16px;
+    font-size:12.5px;
+    cursor:pointer;
+  }
+  .admin-toggle.on{border-color:var(--gold);color:var(--gold-light);border-style:solid;}
+
+  .conn-badge{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    padding:6px 12px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .conn-badge.live{color:#8fbf6a;border-color:rgba(143,191,106,.3);}
+  .conn-badge.demo{color:var(--gold-light);border-color:rgba(212,175,55,.3);}
+
+  .rate-editor{
+    display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; margin-bottom:18px;
+  }
+  .rate-editor .lbl{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;}
+  .rate-editor .field{margin-bottom:0;min-width:110px;}
+  .rate-editor .save-btn{padding:9px 16px;}
+
+  /* grid */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:16px;
+  }
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .card .thumb{
+    height:120px; border-radius:10px;
+    background:radial-gradient(circle at 30% 20%, #2a2216, #14100c 70%);
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);
+  }
+  .card .thumb svg{width:56px;height:56px;}
+  .card .name{font-weight:600;font-size:15px;}
+  .card .meta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--muted);
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .tag{
+    background:rgba(212,175,55,0.1);
+    color:var(--gold-light);
+    padding:2px 8px;
+    border-radius:999px;
+    font-size:10.5px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .price-row{
+    display:flex; align-items:center; justify-content:space-between; margin-top:2px;
+  }
+  .price{
+    font-family:'JetBrains Mono',monospace;
+    font-size:18px;
+    font-weight:700;
+    color:var(--gold-light);
+  }
+  .stock{
+    font-size:11px;
+    color:var(--muted);
+  }
+  .stock.out{color:var(--red);}
+  .card-actions{display:flex;gap:8px;}
+  .card-actions .btn{flex:1;justify-content:center;padding:9px 10px;font-size:12.5px;}
+
+  .edit-fields{
+    display:none;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px;
+    gap:8px;
+    flex-direction:column;
+  }
+  .edit-fields.show{display:flex;}
+  .edit-fields label{font-size:10.5px;color:var(--muted);display:block;margin-bottom:2px;}
+  .edit-fields input, .edit-fields select{
+    width:100%;
+    background:var(--ink);
+    border:1px solid var(--line);
+    color:var(--ivory);
+    border-radius:6px;
+    padding:6px 8px;
+    font-size:12.5px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .edit-fields .row2{display:flex;gap:8px;}
+  .save-btn{
+    background:var(--gold-deep); color:#140f07; border:none; border-radius:6px;
+    padding:7px; font-size:12px; font-weight:700; cursor:pointer; margin-top:2px;
+  }
+
+  /* cart drawer */
+  .cart-fab{
+    position:fixed; right:22px; bottom:22px; z-index:50;
+    background:linear-gradient(100deg,var(--gold-light),var(--gold-deep));
+    color:#1a1206; border:none; border-radius:999px;
+    padding:14px 20px; font-weight:700; font-size:14px; cursor:pointer;
+    box-shadow:0 8px 24px rgba(0,0,0,.5);
+    display:flex; align-items:center; gap:8px;
+  }
+  .cart-drawer{
+    position:fixed; top:0; right:-380px; width:360px; height:100%;
+    background:var(--surface); border-left:1px solid var(--line);
+    z-index:60; transition:right .25s ease;
+    display:flex; flex-direction:column;
+    padding:20px;
+  }
+  .cart-drawer.open{right:0;}
+  .cart-drawer h3{font-family:'Fraunces',serif;margin:0 0 4px;color:var(--gold-light);}
+  .cart-close{align-self:flex-end;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;}
+  .cart-items{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:14px 0;}
+  .cart-item{
+    background:var(--surface-2); border:1px solid var(--line); border-radius:10px;
+    padding:10px 12px; font-size:13px; display:flex; justify-content:space-between; align-items:center; gap:8px;
+  }
+  .cart-item button{background:none;border:none;color:var(--red);cursor:pointer;font-size:16px;}
+  .cart-total{
+    display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;
+    font-size:16px;font-weight:700;color:var(--gold-light);
+    border-top:1px solid var(--line); padding-top:12px; margin-bottom:12px;
+  }
+  .checkout-note{font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+
+  .overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:55;display:none;
+  }
+  .overlay.show{display:block;}
+
+  footer{
+    padding:40px 6vw 50px;
+    border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap;
+    color:var(--muted); font-size:13px;
+  }
+  footer .fbrand{font-family:'Fraunces',serif;color:var(--gold-light);font-size:20px;margin-bottom:6px;}
+  footer .grp{line-height:1.9;}
+
+  .empty{
+    color:var(--muted); font-size:13.5px; padding:30px; text-align:center;
+    border:1px dashed var(--line); border-radius:var(--radius);
+  }
+
+  @media (max-width:640px){
+    .cart-drawer{width:88vw;right:-100vw;}
+    section{padding:36px 5vw;}
+  }
+
+  /* ---------- MODALS ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,.65);
+    z-index:80; display:none; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; width:100%; max-width:380px;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+  }
+  .modal h3{font-family:'Fraunces',serif; margin:0 0 6px; color:var(--gold-light); font-size:22px;}
+  .modal p.sub{color:var(--muted); font-size:13px; margin:0 0 18px; line-height:1.5;}
+  .field{margin-bottom:12px;}
+  .field label{font-size:11px; color:var(--muted); display:block; margin-bottom:4px; letter-spacing:.03em;}
+  .field input{
+    width:100%; background:var(--ink); border:1px solid var(--line); color:var(--ivory);
+    border-radius:8px; padding:10px 12px; font-size:14px; font-family:'JetBrains Mono',monospace;
+  }
+  .field input:focus{outline:none;border-color:var(--gold);}
+  .field-row{display:flex;gap:10px;}
+  .modal-actions{display:flex;gap:10px;margin-top:18px;}
+  .modal-actions .btn{flex:1;justify-content:center;}
+  .modal-error{color:var(--red);font-size:12px;margin-top:-4px;margin-bottom:10px;min-height:14px;}
+  .pay-summary{
+    background:var(--surface-2); border:1px solid var(--line); border-radius:10px;
+    padding:12px 14px; font-size:13px; margin-bottom:16px;
+  }
+  .pay-summary .tot{font-family:'JetBrains Mono',monospace;color:var(--gold-light);font-weight:700;font-size:17px;margin-top:6px;}
+  .badge-test{
+    display:inline-block; background:rgba(212,175,55,.14); color:var(--gold-light);
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.06em;
+    padding:3px 9px; border-radius:999px; margin-bottom:10px; text-transform:uppercase;
+  }
+  .pay-processing{display:none; text-align:center; padding:30px 0;}
+  .pay-processing.show{display:block;}
+  .spinner{
+    width:34px;height:34px;border-radius:50%;
+    border:3px solid var(--line); border-top-color:var(--gold);
+    margin:0 auto 14px; animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .pay-success{display:none; text-align:center;}
+  .pay-success.show{display:block;}
+  .pay-success .check{
+    width:52px;height:52px;border-radius:50%;
+    background:linear-gradient(100deg,var(--gold-light),var(--gold-deep));
+    display:flex;align-items:center;justify-content:center;font-size:26px;color:#1a1206;
+    margin:0 auto 14px;
+  }
+  .pay-success .ref{font-family:'JetBrains Mono',monospace;color:var(--gold-light);font-size:14px;margin:6px 0 16px;}
+  .checkout-choice{display:flex;gap:10px;margin-top:4px;}
+  .checkout-choice .btn{flex:1;justify-content:center;font-size:12.5px;padding:11px 8px;}
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker" id="tickerTrack"></div>
+</div>
+
+<header class="hero">
+  <div class="brand-row">
+    <div class="brand">
+      <h1>Mercy Habesha Gold</h1>
+      <p class="amharic">የኢትዮጵያ ባህላዊ የወርቅ ጌጣጌጦች — Dubai Deira Gold Souq</p>
+      <p class="tag">Handpicked 21K &amp; 18K Habesha gold — shewaliya sets, bridal fulls, bangles and brand pieces, weighed and priced honestly, shop to shop from Deira to Addis.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="tel:+97142885189">Call the shop</a>
+        <a class="btn btn-ghost" href="https://wa.me/971547517468" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <b>Visit us</b>
+      Dubai Deira Gold Souq<br>
+      Moza Plaza, Building 2, Shop 5
+      <br><br>
+      <b>Direct call</b>
+      +971 42 885 189
+      <br><br>
+      <b>WhatsApp</b>
+      +971 54 751 7468
+    </div>
+  </div>
+  <div class="tibeb"></div>
+</header>
+
+<section id="categories">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Browse by style</div>
+      <h2>Collections</h2>
+    </div>
+  </div>
+  <div class="rail" id="railTrack"></div>
+</section>
+
+<section id="inventory">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Live inventory</div>
+      <h2>Today's pieces</h2>
+    </div>
+  </div>
+  <div class="toolbar">
+    <input class="search" id="searchInput" placeholder="Search by name, e.g. shewaliya, bangle, full set…">
+    <span class="conn-badge" id="connBadge"></span>
+    <button class="admin-toggle" id="adminToggle">Manage inventory</button>
+  </div>
+  <div id="rateEditor" style="display:none;"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer>
+  <div>
+    <div class="fbrand">Mercy Habesha Gold</div>
+    <div class="grp">Dubai Deira Gold Souq · Moza Plaza Bldg 2, Shop 5</div>
+  </div>
+  <div class="grp">
+    Direct call: +971 42 885 189<br>
+    WhatsApp: +971 54 751 7468
+  </div>
+  <div class="grp" style="max-width:280px;">
+    Prices are estimates and move with the daily gold rate shown above. A green badge above the inventory means this page is talking to the real backend; otherwise it's running in local demo mode.
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<button class="cart-fab" id="cartFab">🛍 Cart <span id="cartCount">(0)</span></button>
+<div class="cart-drawer" id="cartDrawer">
+  <button class="cart-close" id="cartClose">✕</button>
+  <h3>Your selection</h3>
+  <div style="font-size:12px;color:var(--muted);">These items will be sent to us as a WhatsApp inquiry.</div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-total"><span>Estimated total</span><span id="cartTotal">AED 0</span></div>
+  <div class="checkout-note">Pay by card now (test mode — no real charge yet, ready for a live gateway) or send the list to WhatsApp and settle at the shop.</div>
+  <div class="checkout-choice">
+    <button class="btn btn-gold" id="payCardBtn" style="justify-content:center;">Pay by card</button>
+    <a class="btn btn-ghost" id="checkoutBtn" href="#" target="_blank" style="justify-content:center;">WhatsApp order</a>
+  </div>
+</div>
+
+<!-- Admin password modal -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal">
+    <h3>Admin access</h3>
+    <p class="sub">Enter the shop passcode to edit prices, weights and stock.</p>
+    <div class="field">
+      <label>Passcode</label>
+      <input type="password" id="adminPassInput" placeholder="••••••••" autocomplete="off">
+    </div>
+    <div class="modal-error" id="adminError"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="adminCancel">Cancel</button>
+      <button class="btn btn-gold" id="adminSubmit">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment modal -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <div id="payFormView">
+      <span class="badge-test">Test mode — no real charge</span>
+      <h3>Pay by card</h3>
+      <p class="sub">This checkout is ready to go live once a real payment provider (Stripe, Telr, PayTabs, Network International) is connected. For now it simulates the payment and logs your order.</p>
+      <div class="pay-summary">
+        Items: <span id="paySummaryCount">0</span>
+        <div class="tot" id="paySummaryTotal">AED 0</div>
+      </div>
+      <div class="field">
+        <label>Name on card</label>
+        <input type="text" id="payName" placeholder="Full name">
+      </div>
+      <div class="field">
+        <label>Card number</label>
+        <input type="text" id="payCard" placeholder="4242 4242 4242 4242" maxlength="19">
+      </div>
+      <div class="field-row">
+        <div class="field" style="flex:1;">
+          <label>Expiry</label>
+          <input type="text" id="payExp" placeholder="MM/YY" maxlength="5">
+        </div>
+        <div class="field" style="flex:1;">
+          <label>CVC</label>
+          <input type="text" id="payCvc" placeholder="123" maxlength="4">
+        </div>
+      </div>
+      <div class="modal-error" id="payError"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="payCancel">Cancel</button>
+        <button class="btn btn-gold" id="paySubmit">Pay now</button>
+      </div>
+    </div>
+    <div class="pay-processing" id="payProcessing">
+      <div class="spinner"></div>
+      Processing test payment…
+    </div>
+    <div class="pay-success" id="paySuccess">
+      <div class="check">✓</div>
+      <h3 style="text-align:center;">Order placed</h3>
+      <div class="ref" id="payRef" style="text-align:center;"></div>
+      <p class="sub" style="text-align:center;">This was a simulated payment — no card was actually charged. We'll also send your order to WhatsApp so the shop can confirm and arrange delivery or pickup.</p>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="payDone" style="width:100%;">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Change this to your hosted backend's URL once it's deployed
+// (e.g. "https://mercy-habesha-gold-api.onrender.com/api").
+// While it points at localhost, this page auto-falls-back to a
+// local, in-browser demo mode if it can't reach a server there.
+const API_BASE = "https://mercy-habesha-gold-backend.onrender.com/api";
+
+const ADMIN_PASSCODE = "mercygold2026"; // only used as a fallback in offline demo mode
+const WHATSAPP_NUMBER = "971547517468";
+
+const ICONS = {
+  necklace: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 10c0 12 8 20 18 20s18-8 18-20" stroke="url(#g1)" stroke-width="2.5"/><circle cx="32" cy="34" r="6" fill="url(#g1)"/><defs><linearGradient id="g1" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#f1d68c"/><stop offset="1" stop-color="#a97c1f"/></linearGradient></defs></svg>`,
+  bangle: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="20" stroke="url(#g2)" stroke-width="6"/><defs><linearGradient id="g2" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#f1d68c"/><stop offset="1" stop-color="#a97c1f"/></linearGradient></defs></svg>`,
+  ring: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="38" r="14" stroke="url(#g3)" stroke-width="5"/><path d="M25 26l7-14 7 14" stroke="url(#g3)" stroke-width="3" stroke-linejoin="round"/><defs><linearGradient id="g3" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#f1d68c"/><stop offset="1" stop-color="#a97c1f"/></linearGradient></defs></svg>`,
+  set: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c0 10 9 16 20 16s20-6 20-16" stroke="url(#g4)" stroke-width="2.5"/><circle cx="32" cy="28" r="4.5" fill="url(#g4)"/><circle cx="18" cy="46" r="8" stroke="url(#g4)" stroke-width="4"/><circle cx="46" cy="46" r="8" stroke="url(#g4)" stroke-width="4"/><defs><linearGradient id="g4" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#f1d68c"/><stop offset="1" stop-color="#a97c1f"/></linearGradient></defs></svg>`,
+  pendant: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="16" r="5" stroke="url(#g5)" stroke-width="2.5"/><path d="M32 21v8l10 20h-20l10-20z" stroke="url(#g5)" stroke-width="2.5" stroke-linejoin="round"/><defs><linearGradient id="g5" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#f1d68c"/><stop offset="1" stop-color="#a97c1f"/></linearGradient></defs></svg>`
+};
+
+const CATEGORIES = [
+  {id:'shewaliya', name:'Shewaliya (7g)', icon:'necklace'},
+  {id:'fullset', name:'Full Set (14g)', icon:'set'},
+  {id:'brand', name:'Brand Design', icon:'pendant'},
+  {id:'bangle', name:'Bangles', icon:'bangle'},
+  {id:'ring', name:'Rings', icon:'ring'},
+];
+
+const DEFAULT_ITEMS = [
+  {id:'i1', name:'Classic Shewaliya Necklace', category:'shewaliya', icon:'necklace', karat:21, weight:7, pricePerGram:290, stock:'in'},
+  {id:'i2', name:'Habesha Shewaliya, fine chain', category:'shewaliya', icon:'necklace', karat:21, weight:6.5, pricePerGram:290, stock:'in'},
+  {id:'i3', name:'Bridal Full Set, 14g', category:'fullset', icon:'set', karat:21, weight:14, pricePerGram:290, stock:'in'},
+  {id:'i4', name:'Wedding Full Set, wide collar', category:'fullset', icon:'set', karat:18, weight:14, pricePerGram:240, stock:'low'},
+  {id:'i5', name:'Lion Brand Ring', category:'brand', icon:'ring', karat:21, weight:5, pricePerGram:290, stock:'in'},
+  {id:'i6', name:'Signature Pendant, brand design', category:'brand', icon:'pendant', karat:21, weight:4, pricePerGram:290, stock:'in'},
+  {id:'i7', name:'Classic Gold Bangle', category:'bangle', icon:'bangle', karat:21, weight:10, pricePerGram:290, stock:'in'},
+  {id:'i8', name:'Twisted Bangle Pair', category:'bangle', icon:'bangle', karat:18, weight:16, pricePerGram:240, stock:'out'},
+  {id:'i9', name:'Solitaire Band Ring', category:'ring', icon:'ring', karat:21, weight:3, pricePerGram:290, stock:'in'},
+];
+
+let state = {
+  items: null,
+  categories: CATEGORIES,
+  rate: {24:325.0, 21:290.0, 18:240.0},
+  adminOn:false,
+  adminToken:null,
+  backendConnected:false,
+  activeCat:'all',
+  query:'',
+  cart:[]
+};
+
+async function loadData(){
+  try{
+    const res = await fetch(`${API_BASE}/inventory`);
+    if(!res.ok) throw new Error('backend responded with an error');
+    const data = await res.json();
+    state.items = data.items;
+    state.categories = data.categories;
+    state.rate = data.rate;
+    state.backendConnected = true;
+  }catch(e){
+    state.backendConnected = false;
+    try{
+      const res = await window.storage.get('inventory', true);
+      state.items = JSON.parse(res.value);
+    }catch(e2){ state.items = DEFAULT_ITEMS; }
+    try{
+      const res = await window.storage.get('gold_rate', true);
+      state.rate = JSON.parse(res.value);
+    }catch(e2){ /* keep default */ }
+    state.categories = CATEGORIES;
+  }
+  render();
+}
+
+// Local demo-mode fallbacks (used only when no backend is reachable)
+async function saveItemsLocal(){
+  try{ await window.storage.set('inventory', JSON.stringify(state.items), true); }catch(e){ console.error('save failed', e); }
+}
+async function saveRateLocal(){
+  try{ await window.storage.set('gold_rate', JSON.stringify(state.rate), true); }catch(e){ console.error('save failed', e); }
+}
+
+function itemPrice(item){
+  return Math.round(item.weight * item.pricePerGram);
+}
+
+function renderTicker(){
+  const t = document.getElementById('tickerTrack');
+  const bits = [24,21,18].map(k=>`<span><span class="lbl">${k}K/g</span><span class="val">AED ${state.rate[k].toFixed(2)}</span></span>`).join('');
+  t.innerHTML = bits + bits; // duplicate for seamless loop illusion
+  if(state.adminOn){
+    t.parentElement.title = 'Click a karat figure area is disabled here — edit rates in Manage Inventory mode below.';
+  }
+}
+
+function renderRail(){
+  const rail = document.getElementById('railTrack');
+  const allCard = `<div class="cat-card ${state.activeCat==='all'?'active':''}" data-cat="all">
+      <div class="name">All pieces</div>
+      <div class="count">${state.items.length} items</div>
+    </div>`;
+  const cards = state.categories.map(c=>{
+    const count = state.items.filter(i=>i.category===c.id).length;
+    return `<div class="cat-card ${state.activeCat===c.id?'active':''}" data-cat="${c.id}">
+      <div class="icon">${ICONS[c.icon]}</div>
+      <div class="name">${c.name}</div>
+      <div class="count">${count} items</div>
+    </div>`;
+  }).join('');
+  rail.innerHTML = allCard + cards;
+  rail.querySelectorAll('.cat-card').forEach(el=>{
+    el.addEventListener('click', ()=>{ state.activeCat = el.dataset.cat; render(); });
+  });
+}
+
+function stockLabel(s){
+  if(s==='in') return {text:'In stock', cls:''};
+  if(s==='low') return {text:'Low stock', cls:''};
+  return {text:'Out of stock', cls:'out'};
+}
+
+function renderGrid(){
+  const grid = document.getElementById('grid');
+  let items = state.items.filter(i=>{
+    const matchCat = state.activeCat==='all' || i.category===state.activeCat;
+    const q = state.query.trim().toLowerCase();
+    const matchQ = !q || i.name.toLowerCase().includes(q) || i.category.includes(q);
+    return matchCat && matchQ;
+  });
+
+  if(items.length===0){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">No pieces match that search yet. Try another word, or check back — the shop restocks often.</div>`;
+    return;
+  }
+
+  grid.innerHTML = items.map(item=>{
+    const price = itemPrice(item);
+    const st = stockLabel(item.stock);
+    return `
+    <div class="card" data-id="${item.id}">
+      <div class="thumb">${ICONS[item.icon]}</div>
+      <div class="name">${item.name}</div>
+      <div class="meta">
+        <span class="tag">${item.karat}K</span>
+        <span class="tag">${item.weight}g</span>
+      </div>
+      <div class="price-row">
+        <div class="price">AED ${price.toLocaleString()}</div>
+        <div class="stock ${st.cls}">${st.text}</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-ghost add-btn" data-id="${item.id}" ${item.stock==='out'?'disabled style="opacity:.4;cursor:not-allowed;"':''}>Add to order</button>
+        <a class="btn btn-gold" target="_blank" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi Mercy Habesha Gold, I am interested in: '+item.name+' ('+item.karat+'K, '+item.weight+'g) — AED '+price)}">Ask</a>
+      </div>
+      <div class="edit-fields ${state.adminOn?'show':''}">
+        <div class="row2">
+          <div style="flex:1;">
+            <label>Weight (g)</label>
+            <input type="number" step="0.1" class="edit-weight" value="${item.weight}">
+          </div>
+          <div style="flex:1;">
+            <label>Karat</label>
+            <select class="edit-karat">
+              <option value="24" ${item.karat==24?'selected':''}>24K</option>
+              <option value="21" ${item.karat==21?'selected':''}>21K</option>
+              <option value="18" ${item.karat==18?'selected':''}>18K</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div style="flex:1;">
+            <label>Price / gram (AED)</label>
+            <input type="number" step="0.5" class="edit-ppg" value="${item.pricePerGram}">
+          </div>
+          <div style="flex:1;">
+            <label>Stock</label>
+            <select class="edit-stock">
+              <option value="in" ${item.stock==='in'?'selected':''}>In stock</option>
+              <option value="low" ${item.stock==='low'?'selected':''}>Low stock</option>
+              <option value="out" ${item.stock==='out'?'selected':''}>Out of stock</option>
+            </select>
+          </div>
+        </div>
+        <button class="save-btn">Save changes</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.add-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.dataset.id;
+      const item = state.items.find(i=>i.id===id);
+      if(item && !state.cart.find(c=>c.id===id)){
+        state.cart.push(item);
+        renderCart();
+      }
+    });
+  });
+
+  grid.querySelectorAll('.card').forEach(card=>{
+    const id = card.dataset.id;
+    const saveBtn = card.querySelector('.save-btn');
+    if(saveBtn){
+      saveBtn.addEventListener('click', async ()=>{
+        const item = state.items.find(i=>i.id===id);
+        const updates = {
+          weight: parseFloat(card.querySelector('.edit-weight').value) || item.weight,
+          karat: parseInt(card.querySelector('.edit-karat').value),
+          pricePerGram: parseFloat(card.querySelector('.edit-ppg').value) || item.pricePerGram,
+          stock: card.querySelector('.edit-stock').value
+        };
+
+        if(state.backendConnected){
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'Saving…';
+          try{
+            const res = await fetch(`${API_BASE}/inventory/${id}`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${state.adminToken}`
+              },
+              body: JSON.stringify(updates)
+            });
+            const data = await res.json();
+            if(!res.ok) throw new Error(data.error || 'Save failed');
+            Object.assign(item, data);
+          }catch(e){
+            alert(e.message || 'Could not save changes. Your admin session may have expired — try re-entering the passcode.');
+          }
+        }else{
+          Object.assign(item, updates);
+          await saveItemsLocal();
+        }
+        render();
+      });
+    }
+  });
+}
+
+function renderCart(){
+  document.getElementById('cartCount').textContent = `(${state.cart.length})`;
+  const wrap = document.getElementById('cartItems');
+  if(state.cart.length===0){
+    wrap.innerHTML = `<div class="empty">Nothing added yet. Tap "Add to order" on any piece.</div>`;
+  }else{
+    wrap.innerHTML = state.cart.map(item=>`
+      <div class="cart-item">
+        <span>${item.name} — ${item.karat}K, ${item.weight}g<br><b style="color:var(--gold-light)">AED ${itemPrice(item).toLocaleString()}</b></span>
+        <button data-id="${item.id}">✕</button>
+      </div>`).join('');
+    wrap.querySelectorAll('button[data-id]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        state.cart = state.cart.filter(c=>c.id!==b.dataset.id);
+        renderCart();
+      });
+    });
+  }
+  const total = state.cart.reduce((s,i)=>s+itemPrice(i),0);
+  document.getElementById('cartTotal').textContent = `AED ${total.toLocaleString()}`;
+
+  const lines = state.cart.map(i=>`• ${i.name} (${i.karat}K, ${i.weight}g) — AED ${itemPrice(i).toLocaleString()}`).join('%0A');
+  const msg = `Hi Mercy Habesha Gold, I'd like to order:%0A${lines}%0A%0AEstimated total: AED ${total.toLocaleString()}`;
+  document.getElementById('checkoutBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${state.cart.length? msg : encodeURIComponent('Hi Mercy Habesha Gold, I have a question about your pieces.')}`;
+  document.getElementById('checkoutBtn').onclick = ()=>{
+    if(state.backendConnected && state.cart.length){
+      const orderItems = state.cart.map(i=>({id:i.id, name:i.name, karat:i.karat, weight:i.weight, price:itemPrice(i)}));
+      fetch(`${API_BASE}/orders`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ channel:'whatsapp', items: orderItems })
+      }).catch(e=>console.error('order log failed', e));
+    }
+    // navigation to WhatsApp proceeds normally via the href, no need to block it
+  };
+}
+
+function renderRateEditor(){
+  const wrap = document.getElementById('rateEditor');
+  if(!state.adminOn){ wrap.style.display = 'none'; wrap.innerHTML=''; return; }
+  wrap.style.display = 'flex';
+  wrap.className = 'rate-editor';
+  wrap.innerHTML = `
+    <div class="lbl" style="width:100%;">Today's gold rate (AED per gram)</div>
+    <div class="field"><label>24K</label><input type="number" step="0.01" id="rate24" value="${state.rate[24]}"></div>
+    <div class="field"><label>21K</label><input type="number" step="0.01" id="rate21" value="${state.rate[21]}"></div>
+    <div class="field"><label>18K</label><input type="number" step="0.01" id="rate18" value="${state.rate[18]}"></div>
+    <button class="save-btn" id="saveRateBtn">Update rate</button>
+  `;
+  document.getElementById('saveRateBtn').addEventListener('click', async (e)=>{
+    const btn = e.target;
+    const newRate = {
+      24: parseFloat(document.getElementById('rate24').value) || state.rate[24],
+      21: parseFloat(document.getElementById('rate21').value) || state.rate[21],
+      18: parseFloat(document.getElementById('rate18').value) || state.rate[18]
+    };
+
+    if(state.backendConnected){
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+      try{
+        const res = await fetch(`${API_BASE}/rate`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${state.adminToken}`
+          },
+          body: JSON.stringify(newRate)
+        });
+        const data = await res.json();
+        if(!res.ok) throw new Error(data.error || 'Save failed');
+        state.rate = data;
+      }catch(e){
+        alert(e.message || 'Could not save the rate. Your admin session may have expired.');
+      }finally{
+        btn.disabled = false;
+        btn.textContent = 'Update rate';
+      }
+    }else{
+      state.rate = newRate;
+      await saveRateLocal();
+    }
+    renderTicker();
+    renderGrid();
+  });
+}
+
+function renderConnBadge(){
+  const el = document.getElementById('connBadge');
+  if(state.backendConnected){
+    el.textContent = '● Live backend connected';
+    el.className = 'conn-badge live';
+  }else{
+    el.textContent = '○ Demo mode — backend not reached';
+    el.className = 'conn-badge demo';
+  }
+}
+
+function render(){
+  renderTicker();
+  renderConnBadge();
+  renderRail();
+  renderRateEditor();
+  renderGrid();
+  renderCart();
+}
+
+// events
+document.getElementById('searchInput').addEventListener('input', e=>{
+  state.query = e.target.value; renderGrid();
+});
+document.getElementById('adminToggle').addEventListener('click', e=>{
+  if(state.adminOn){
+    state.adminOn = false;
+    state.adminToken = null;
+    e.target.classList.remove('on');
+    e.target.textContent = 'Manage inventory';
+    render();
+  }else{
+    openAdminModal();
+  }
+});
+function openAdminModal(){
+  document.getElementById('adminError').textContent = '';
+  document.getElementById('adminPassInput').value = '';
+  document.getElementById('adminModal').classList.add('show');
+  setTimeout(()=>document.getElementById('adminPassInput').focus(), 50);
+}
+function closeAdminModal(){
+  document.getElementById('adminModal').classList.remove('show');
+}
+document.getElementById('adminCancel').addEventListener('click', closeAdminModal);
+document.getElementById('adminSubmit').addEventListener('click', unlockAdmin);
+document.getElementById('adminPassInput').addEventListener('keydown', e=>{
+  if(e.key==='Enter') unlockAdmin();
+});
+async function unlockAdmin(){
+  const val = document.getElementById('adminPassInput').value;
+  const errEl = document.getElementById('adminError');
+  const submitBtn = document.getElementById('adminSubmit');
+
+  if(state.backendConnected){
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Checking…';
+    try{
+      const res = await fetch(`${API_BASE}/auth/login`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ password: val })
+      });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.error || 'Login failed');
+      state.adminToken = data.token;
+      state.adminOn = true;
+      const btn = document.getElementById('adminToggle');
+      btn.classList.add('on');
+      btn.textContent = 'Editing on — tap to finish';
+      closeAdminModal();
+      render();
+    }catch(e){
+      errEl.textContent = e.message || 'Wrong passcode. Try again.';
+    }finally{
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Unlock';
+    }
+  }else{
+    if(val === ADMIN_PASSCODE){
+      state.adminOn = true;
+      const btn = document.getElementById('adminToggle');
+      btn.classList.add('on');
+      btn.textContent = 'Editing on — tap to finish';
+      closeAdminModal();
+      render();
+    }else{
+      errEl.textContent = 'Wrong passcode. Try again.';
+    }
+  }
+}
+
+// ---- Payment modal ----
+document.getElementById('payCardBtn').addEventListener('click', openPayModal);
+function openPayModal(){
+  if(state.cart.length===0){
+    alert('Add at least one piece to your order first.');
+    return;
+  }
+  document.getElementById('payFormView').style.display = 'block';
+  document.getElementById('payProcessing').classList.remove('show');
+  document.getElementById('paySuccess').classList.remove('show');
+  document.getElementById('payError').textContent = '';
+  document.getElementById('payName').value = '';
+  document.getElementById('payCard').value = '';
+  document.getElementById('payExp').value = '';
+  document.getElementById('payCvc').value = '';
+  const total = state.cart.reduce((s,i)=>s+itemPrice(i),0);
+  document.getElementById('paySummaryCount').textContent = state.cart.length;
+  document.getElementById('paySummaryTotal').textContent = `AED ${total.toLocaleString()}`;
+  document.getElementById('payModal').classList.add('show');
+}
+document.getElementById('payCancel').addEventListener('click', ()=>{
+  document.getElementById('payModal').classList.remove('show');
+});
+document.getElementById('paySubmit').addEventListener('click', submitPayment);
+
+document.getElementById('payCard').addEventListener('input', e=>{
+  let v = e.target.value.replace(/[^0-9]/g,'').slice(0,16);
+  e.target.value = v.replace(/(.{4})/g,'$1 ').trim();
+});
+document.getElementById('payExp').addEventListener('input', e=>{
+  let v = e.target.value.replace(/[^0-9]/g,'').slice(0,4);
+  if(v.length>=3) v = v.slice(0,2)+'/'+v.slice(2);
+  e.target.value = v;
+});
+document.getElementById('payCvc').addEventListener('input', e=>{
+  e.target.value = e.target.value.replace(/[^0-9]/g,'').slice(0,4);
+});
+
+async function submitPayment(){
+  const name = document.getElementById('payName').value.trim();
+  const card = document.getElementById('payCard').value.replace(/\s/g,'');
+  const exp = document.getElementById('payExp').value.trim();
+  const cvc = document.getElementById('payCvc').value.trim();
+  const errEl = document.getElementById('payError');
+
+  if(!name){ errEl.textContent = 'Enter the name on the card.'; return; }
+  if(card.length < 13){ errEl.textContent = 'Enter a valid card number.'; return; }
+  if(!/^\d{2}\/\d{2}$/.test(exp)){ errEl.textContent = 'Enter expiry as MM/YY.'; return; }
+  if(cvc.length < 3){ errEl.textContent = 'Enter a valid CVC.'; return; }
+  errEl.textContent = '';
+
+  document.getElementById('payFormView').style.display = 'none';
+  document.getElementById('payProcessing').classList.add('show');
+
+  const total = state.cart.reduce((s,i)=>s+itemPrice(i),0);
+  const orderItems = state.cart.map(i=>({id:i.id, name:i.name, karat:i.karat, weight:i.weight, price:itemPrice(i)}));
+  let orderRef = 'MHG-' + Date.now().toString().slice(-8);
+
+  // The 1.4s delay simulates card processing time — no real charge happens
+  // here. Swap this whole block for a real gateway call when one is wired up.
+  await new Promise(r=>setTimeout(r, 1400));
+
+  if(state.backendConnected){
+    try{
+      const res = await fetch(`${API_BASE}/orders`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ customerName: name, channel: 'card', items: orderItems })
+      });
+      const data = await res.json();
+      if(res.ok) orderRef = data.ref;
+    }catch(e){ console.error('order log failed', e); }
+  }else{
+    try{
+      const res = await window.storage.get('orders', true).catch(()=>null);
+      const orders = res ? JSON.parse(res.value) : [];
+      orders.push({ ref: orderRef, date: new Date().toISOString(), name, cardLast4: card.slice(-4), total, items: orderItems, status: 'test-paid' });
+      await window.storage.set('orders', JSON.stringify(orders), true);
+    }catch(e){ console.error('order log failed', e); }
+  }
+
+  document.getElementById('payProcessing').classList.remove('show');
+  document.getElementById('paySuccess').classList.add('show');
+  document.getElementById('payRef').textContent = `Order ref: ${orderRef} · AED ${total.toLocaleString()}`;
+}
+
+document.getElementById('payDone').addEventListener('click', ()=>{
+  document.getElementById('payModal').classList.remove('show');
+  state.cart = [];
+  renderCart();
+  closeCart();
+});
+document.getElementById('cartFab').addEventListener('click', ()=>{
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+});
+document.getElementById('cartClose').addEventListener('click', closeCart);
+document.getElementById('overlay').addEventListener('click', closeCart);
+function closeCart(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+loadData();
+</script>
+</body>
+</html>
